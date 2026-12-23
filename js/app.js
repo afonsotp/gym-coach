@@ -3,6 +3,7 @@ import { AREAS, DUE_AFTER, coverage, suggest, buildSession, progress, sessionAre
 import { load, save, parseBackup, emptyState } from './store.js';
 import { EXERCISES, WARMUPS } from './data/exercises.js';
 import { GUIDE } from './data/guide.js';
+import { figure } from './figures.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -116,7 +117,7 @@ function viewExercises() {
 const howTo = (ex, open) => `<details ${open ? 'open' : ''}><summary>Set up</summary>${points(ex.setup)}</details><details ${open ? 'open' : ''}><summary>How to do it</summary>${points(ex.cues)}</details><details><summary>Common mistakes</summary>${points(ex.mistakes)}</details>`;
 function viewExercise(ex) {
   const lift = S.lifts[ex.id];
-  return `${back('Back to exercises')}<h1>${ex.name}</h1><p class="soft">${ex.what}</p>
+  return `${back('Back to exercises')}<h1>${ex.name}</h1><p class="soft">${ex.what}</p>${figure(ex)}
     <dl class="facts"><dt>Equipment</dt><dd>${ex.equipment}</dd><dt>You'll feel it in</dt><dd>${ex.feel}</dd><dt>Aim for</dt><dd>${target(ex, 3)}</dd>${lift ? `<dt>Next time</dt><dd>${esc(lift.message)}</dd>` : ''}</dl>
     ${howTo(ex, true)}<div class="note"><b>Gym tip</b>${ex.tip}</div>${demo(ex)}`;
 }
@@ -171,14 +172,14 @@ function viewWorkout() {
   const item = a.items[a.index], ex = byId(item.exId), lift = S.lifts[ex.id];
   const unit = { kg: 'kg', hand: 'kg each', body: '', secs: '' }[ex.unit], measure = ex.unit === 'secs' ? 'seconds' : 'reps';
   const all = item.sets.every(s => s.done);
-  return `${workoutTop(a)}<h1>${ex.name}</h1><p class="soft">${ex.what}</p>
+  return `${workoutTop(a)}<h1>${ex.name}</h1><p class="soft">${ex.what}</p>${lift ? '' : figure(ex)}
     <p class="target">${target(ex, item.sets.length)}</p>
     <p class="soft">${lift ? `Today: ${esc(lift.message)}` : weighted(ex) ? 'First time: start with one of the lightest weights and go up until the last few reps feel slow.' : 'Go slowly and stop when your form slips.'}</p>
     <table class="sets"><thead><tr><th>Set</th>${weighted(ex) ? `<th>${unit}</th>` : ''}<th>${measure}</th><th></th></tr></thead><tbody>
     ${item.sets.map((s, n) => `<tr class="${s.done ? 'done' : ''}"><td>${n + 1}</td>${weighted(ex) ? `<td><input inputmode="decimal" data-field="kg" data-n="${n}" value="${s.kg ?? ''}" placeholder="0" aria-label="Set ${n + 1} weight"></td>` : ''}<td><input inputmode="numeric" data-field="reps" data-n="${n}" value="${s.reps ?? ''}" aria-label="Set ${n + 1} ${measure}"></td><td><button class="tick" data-act="tick" data-v="${n}" aria-pressed="${s.done}" aria-label="Set ${n + 1} done">Done</button></td></tr>`).join('')}</tbody></table>
     ${doneSets(item) ? `<div class="card" style="margin-bottom:16px"><h3>How did ${all ? 'that' : 'it'} feel?</h3><div class="feel">${[['easy', 'Easy'], ['good', 'Good'], ['hard', 'Too hard']].map(([k, l]) => `<button data-act="feel" data-v="${k}" aria-pressed="${item.feedback === k}">${l}</button>`).join('')}</div>${item.feedback ? `<p style="margin-top:12px" id="advice">Next time: ${progress(ex, item.sets, item.feedback).message}</p>` : ''}</div>` : ''}
     <button class="secondary" data-act="swap">Swap: it's taken or not for me</button>
-    ${howTo(ex, !lift)}
+    ${lift ? figure(ex) : ''}${howTo(ex, !lift)}
     <dl class="facts"><dt>Equipment</dt><dd>${ex.equipment}</dd><dt>You'll feel it in</dt><dd>${ex.feel}</dd></dl>
     <div class="note"><b>Gym tip</b>${ex.tip}</div>${demo(ex)}`;
 }
@@ -249,7 +250,7 @@ function logSheet(date, title) {
 function swapSheet(item, act, explain) {
   const ex = byId(item.exId);
   const options = EXERCISES.filter(e => e.slot === item.slot && e.id !== item.exId);
-  sheet(`${explain ? `<h2>${ex.name}</h2><p>${ex.what}</p><p class="soft" style="margin:6px 0 14px">You'll feel it in: ${ex.feel.toLowerCase()}.</p>${demo(ex)}<h3 style="margin:22px 0 10px">Or swap it for</h3>` : `<h2>Swap ${ex.name.toLowerCase()}</h2><p class="soft" style="margin-bottom:12px">These work the same muscles.</p>`}<ul class="list">${options.map(e => exerciseRow(e, e.equipment, act, e.id)).join('')}</ul>${cancel}`);
+  sheet(`${explain ? `<h2>${ex.name}</h2><p>${ex.what}</p>${figure(ex)}${demo(ex)}<h3 style="margin:22px 0 10px">Or swap it for</h3>` : `<h2>Swap ${ex.name.toLowerCase()}</h2><p class="soft" style="margin-bottom:12px">These work the same muscles.</p>`}<ul class="list">${options.map(e => exerciseRow(e, e.equipment, act, e.id)).join('')}</ul>${cancel}`);
 }
 
 function addEntry(kind) {

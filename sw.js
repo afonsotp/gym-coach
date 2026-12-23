@@ -1,6 +1,6 @@
 // Offline support. Change VERSION whenever any app file changes, or phones keep the old copy.
-const VERSION = 'gym-coach-1';
-const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'js/app.js', 'js/coach.js', 'js/store.js',
+const VERSION = 'gym-coach-2';
+const FILES = ['./', 'index.html', 'styles.css', 'manifest.webmanifest', 'js/app.js', 'js/coach.js', 'js/store.js', 'js/figures.js',
   'js/data/exercises.js', 'js/data/guide.js', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => e.waitUntil(

@@ -1,13 +1,13 @@
 /* Colours follow competition weight plates: one plate colour per body area. */
 :root {
   color-scheme: light dark;
-  --floor: #e9ebec; --card: #fff; --ink: #16191c; --soft: #59616a; --line: #d3d7da; --on-ink: #fff;
+  --floor: #e9ebec; --card: #fff; --ink: #16191c; --soft: #59616a; --line: #d3d7da; --gear: #b4bbc0; --on-ink: #fff;
   --legs: #d0312d; --push: #1f5fbf; --pull: #e5a900; --core: #2f8a4b;
   --head: "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
   --body: -apple-system, system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --floor: #121416; --card: #1e2225; --ink: #f0f2f3; --soft: #a2abb3; --line: #353b40; --on-ink: #121416;
+  :root { --floor: #121416; --card: #1e2225; --ink: #f0f2f3; --soft: #a2abb3; --line: #353b40; --gear: #566067; --on-ink: #121416;
     --legs: #ea5450; --push: #5b94ea; --pull: #f0bb25; --core: #4fb06d; }
 }
 * { box-sizing: border-box; margin: 0; }
@@ -126,3 +126,27 @@ input[type=date] { font: inherit; min-height: 44px; padding: 0 12px; border: 2px
 #toast { position: fixed; left: 20px; right: 20px; top: calc(env(safe-area-inset-top) + 10px); max-width: 520px; margin: 0 auto; z-index: 2; }
 #toast > div { background: var(--ink); color: var(--on-ink); border-radius: 12px; padding: 6px 16px; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+/* Exercise drawings */
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0; }
+.demo > div { background: var(--card); border-radius: 12px; padding: 10px 6px; text-align: center; font-size: 15px; font-weight: 600; }
+.demo figcaption { grid-column: 1 / -1; font-size: 15px; color: var(--soft); }
+.demo svg { display: block; width: 100%; }
+.demo path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.demo .leg { stroke: var(--ink); stroke-width: 10; }
+.demo .arm { stroke: var(--ink); stroke-width: 8; }
+.demo .torso { stroke: var(--ink); stroke-width: 15; }
+.demo .far { stroke: var(--soft); }
+.demo .head { fill: var(--ink); }
+.demo .halo { stroke: var(--card); stroke-width: 14; }
+.demo .halo.torso { stroke-width: 18; }
+.demo .halo.arm { stroke-width: 11; }
+.demo .work { stroke: var(--work); }
+.demo .eq, .demo .floor { stroke: var(--gear); stroke-width: 4; fill: none; }
+.demo .floor { stroke-width: 2; }
+.demo .pad { stroke: var(--soft); stroke-width: 6; }
+.demo .pad.fill { fill: var(--gear); stroke: none; }
+.demo .cable { stroke: var(--soft); stroke-width: 1.5; }
+.demo .weight { fill: var(--soft); stroke: var(--card); stroke-width: 1; }
+.demo .hole { fill: var(--card); }
+.demo .arrow { stroke: var(--work); stroke-width: 4; }
